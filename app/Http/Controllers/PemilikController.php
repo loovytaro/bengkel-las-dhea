@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Admin;
 use Illuminate\Support\Facades\Hash;
+use App\Models\Aktivitas;
 
 class PemilikController extends Controller
 {
@@ -34,18 +35,18 @@ class PemilikController extends Controller
     public function store(Request $request)
     {
         //
-        $request->validate([
-            'username' => 'required|string|max:50|unique:admin,username',
-            'email' => 'required|email|max:100|unique:admin,email',
-            'password' => 'required|string|min:6',
-            'role' => 'required|in:admin,pemilik',
-        ]);
-
-        Admin::create([
+        $pengguna = Admin::create([
             'username' => $request->username,
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'role' => $request->role,
+        ]);
+
+        Aktivitas::create([
+            'nama_admin' => session('admin_username'),
+            'role_admin' => session('admin_role'),
+            'aktivitas' => 'Pengguna ditambahkan',
+            'detail' => 'Pengguna "' . $pengguna->username . '" ditambahkan dengan role ' . $pengguna->role,
         ]);
 
         return redirect()
@@ -97,6 +98,13 @@ class PemilikController extends Controller
 
         $pengguna->save();
 
+        Aktivitas::create([
+            'nama_admin' => session('admin_username'),
+            'role_admin' => session('admin_role'),
+            'aktivitas' => 'Pengguna diperbarui',
+            'detail' => 'Data pengguna "' . $pengguna->username . '" diperbarui',
+        ]);
+
         return redirect()
             ->route('pengguna.index')
             ->with('success', 'Pengguna berhasil diperbarui.');
@@ -110,7 +118,16 @@ class PemilikController extends Controller
         //
         $pengguna = Admin::findOrFail($id);
 
+        $namaPengguna = $pengguna->username;
+
         $pengguna->delete();
+
+        Aktivitas::create([
+            'nama_admin' => session('admin_username'),
+            'role_admin' => session('admin_role'),
+            'aktivitas' => 'Pengguna dihapus',
+            'detail' => 'Pengguna "' . $namaPengguna . '" dihapus',
+        ]);
 
         return redirect()
             ->route('pengguna.index')

@@ -17,7 +17,7 @@ class PemilikMiddleware
     {
         $role = session('admin_role');
 
-        if (!in_array($role, ['pemilik', 'admin'], true)) {
+        if ($role !== 'pemilik') {
             abort(403);
         }
 

@@ -14,7 +14,19 @@ class DashboardController extends Controller
         $totalLayanan = Layanan::count();
         $totalGaleri = Galeri::count();
 
-        $aktivitas = Aktivitas::latest()
+        $queryAktivitas = Aktivitas::latest();
+
+        // Sembunyikan aktivitas khusus Pemilik dari Admin
+        if (session('admin_role') === 'admin') {
+            $queryAktivitas->whereNot(function ($query) {
+                $query->where('aktivitas', 'like', '%Profil perusahaan%')
+                    ->orWhere('detail', 'like', '%Profil perusahaan%')
+                    ->orWhere('aktivitas', 'like', '%Pengguna%')
+                    ->orWhere('detail', 'like', '%Pengguna%');
+            });
+        }
+
+        $aktivitas = $queryAktivitas
             ->take(10)
             ->get();
 

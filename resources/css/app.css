@@ -1311,3 +1311,284 @@ tbody tr:hover {
 
     gap: 8px;
 }
+
+/* ========================================
+   PROFIL PERUSAHAAN
+======================================== */
+
+.profile-card {
+    overflow: hidden;
+}
+
+.profile-card .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.profile-status {
+    font-size: 12px;
+    font-weight: 600;
+    color: #333333;
+    background: #e5e7eb;
+    padding: 7px 13px;
+    border-radius: 20px;
+}
+
+
+/* IDENTITAS PERUSAHAAN */
+
+.profile-detail {
+    padding: 28px 32px;
+}
+
+.profile-identity {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 10px 0 30px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.profile-logo {
+    width: 110px;
+    height: 110px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f6f8;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.profile-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 10px;
+}
+
+.profile-logo-placeholder {
+    font-size: 42px;
+    font-weight: 700;
+    color: #333333;
+}
+
+.profile-identity-info h3 {
+    font-size: 24px;
+    margin: 7px 0;
+    color: #222;
+}
+
+.profile-identity-info p {
+    color: #858585;
+    font-size: 14px;
+    margin: 0;
+}
+
+.profile-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #333333;
+}
+
+
+/* BAGIAN TENTANG */
+
+.profile-about {
+    padding: 30px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.profile-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.profile-section-heading h3 {
+    font-size: 17px;
+    margin: 0;
+    color: #262626;
+}
+
+.profile-section-icon {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e5e7eb;
+    color: #333333;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 8px;
+}
+
+.profile-about > p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+    max-width: 1000px;
+}
+
+
+/* DETAIL INFORMASI */
+
+.profile-detail > .profile-section-heading {
+    margin-top: 30px;
+}
+
+.profile-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.profile-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 20px;
+    background: #f8f9fb;
+    border: 1px solid #edf0f3;
+    border-radius: 10px;
+    min-width: 0;
+}
+
+.profile-info-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333333;
+    background: #e5e7eb;
+    border-radius: 9px;
+    font-size: 20px;
+}
+
+.profile-info-item label {
+    display: block;
+    color: #858585;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.profile-info-item p {
+    color: #292929;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* GOOGLE MAPS */
+
+.profile-maps-section {
+    margin-top: 32px;
+}
+
+.profile-maps {
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+}
+
+.profile-maps iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.profile-maps-empty {
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: #f8f9fb;
+    border: 1px dashed #d5d9df;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.profile-maps-empty > span {
+    font-size: 32px;
+    color: #333333;
+}
+
+.profile-maps-empty h4 {
+    font-size: 16px;
+    margin: 10px 0 5px;
+}
+
+.profile-maps-empty p {
+    color: #888;
+    font-size: 13px;
+    margin: 0;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .profile-detail {
+        padding: 20px;
+    }
+
+    .profile-identity {
+        gap: 16px;
+    }
+
+    .profile-logo {
+        width: 80px;
+        height: 80px;
+    }
+
+    .profile-identity-info h3 {
+        font-size: 19px;
+    }
+
+    .profile-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card .card-header {
+        align-items: flex-start;
+    }
+
+    .profile-maps {
+        height: 250px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .profile-identity {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .profile-card .card-header {
+        flex-direction: column;
+    }
+
+    .profile-detail {
+        padding: 16px;
+    }
+
+}

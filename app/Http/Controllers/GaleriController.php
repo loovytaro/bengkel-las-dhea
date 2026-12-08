@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Storage;
 use App\Models\Galeri;
+use App\Models\Aktivitas;
 use Illuminate\Http\Request;
 
 class GaleriController extends Controller
@@ -17,6 +18,13 @@ class GaleriController extends Controller
         $galeri = Galeri::latest()->get();
 
         return view('galeri.index', compact('galeri'));
+    }
+
+    public function publik()
+    {
+        $galeri = Galeri::latest()->get();
+
+        return view('pengunjung.galeri', compact('galeri'));
     }
 
     /**
@@ -41,11 +49,17 @@ class GaleriController extends Controller
 
         $foto = $request->file('foto')->store('galeri', 'public');
 
-
-        Galeri::create([
+        $galeri = Galeri::create([
             'id_admin' => session('admin_id'),
             'nama_galeri' => $request->nama_galeri,
             'foto' => $foto,
+        ]);
+
+        Aktivitas::create([
+            'nama_admin' => session('admin_username'),
+            'role_admin' => session('admin_role'),
+            'aktivitas' => 'Galeri ditambahkan',
+            'detail' => 'Foto "' . $galeri->nama_galeri . '" ditambahkan ke galeri',
         ]);
 
         return redirect()
@@ -101,6 +115,13 @@ class GaleriController extends Controller
 
         $galeri->update($data);
 
+        Aktivitas::create([
+            'nama_admin' => session('admin_username'),
+            'role_admin' => session('admin_role'),
+            'aktivitas' => 'Galeri diperbarui',
+            'detail' => 'Foto "' . $galeri->nama_galeri . '" diperbarui',
+        ]);
+
         return redirect()
             ->route('galeri.index')
             ->with('success', 'Galeri berhasil diperbarui.');
@@ -118,7 +139,16 @@ class GaleriController extends Controller
             Storage::disk('public')->delete($galeri->foto);
         }
 
+        $namaGaleri = $galeri->nama_galeri;
+
         $galeri->delete();
+
+        Aktivitas::create([
+            'nama_admin' => session('admin_username'),
+            'role_admin' => session('admin_role'),
+            'aktivitas' => 'Galeri dihapus',
+            'detail' => 'Foto "' . $namaGaleri . '" dihapus dari galeri',
+        ]);
 
         return redirect()
             ->route('galeri.index')

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use App\Models\ProfilPerusahaan;
+use App\Models\Aktivitas;
 
 class ProfilPerusahaanController extends Controller
 {
@@ -88,6 +89,13 @@ class ProfilPerusahaanController extends Controller
         }
 
         $profil->update($validated);
+
+        Aktivitas::create([
+            'nama_admin' => session('admin_username'),
+            'role_admin' => session('admin_role'),
+            'aktivitas' => 'Profil perusahaan diperbarui',
+            'detail' => 'Profil perusahaan "' . $profil->nama_perusahaan . '" diperbarui',
+        ]);
 
         return redirect()
             ->route('profil.index')

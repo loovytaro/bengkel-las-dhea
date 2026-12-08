@@ -9,48 +9,54 @@ use App\Http\Controllers\ProfilPerusahaanController;
 use App\Http\Controllers\PemilikController;
 use App\Http\Controllers\DashboardController;
 
-// LOGIN
-Route::get('/login', [AuthController::class, 'showLogin'])
-    ->name('login');
+// LOGIN - boleh diakses tanpa login
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.process');
 
-Route::post('/login', [AuthController::class, 'login'])
-    ->name('login.process');
+// HALAMAN PRIVAT - wajib login
+Route::middleware('auth.admin')->group(function () {
 
-// DASHBOARD
-Route::get('/dashboard', [DashboardController::class, 'index'])
-    ->name('dashboard');
+    // Dashboard
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('dashboard');
 
-// LAYANAN
-Route::resource('layanan', LayananController::class);
+    // Layanan - Pemilik dan Admin
+    Route::resource('layanan', LayananController::class);
 
-// LOGOUT
-Route::post('/logout', [AuthController::class, 'logout'])
-    ->name('logout');
-
-// GALERI
-Route::middleware('pemilik')->group(function () {
+    // Galeri - Pemilik dan Admin
     Route::resource('galeri', GaleriController::class);
+
+    // Logout
+    Route::post('/logout', [AuthController::class, 'logout'])
+        ->name('logout');
+
+    // KHUSUS PEMILIK
+    Route::middleware('pemilik')->group(function () {
+
+        // Pengelolaan pengguna
+        Route::resource('pengguna', PemilikController::class);
+
+        // Profil perusahaan
+        Route::get('/profil', [ProfilPerusahaanController::class, 'index'])
+            ->name('profil.index');
+
+        Route::get('/profil/edit', [ProfilPerusahaanController::class, 'edit'])
+            ->name('profil.edit');
+
+        Route::put('/profil', [ProfilPerusahaanController::class, 'update'])
+            ->name('profil.update');
+    });
 });
 
-// PENGELOLAAN PENGGUNA - KHUSUS PEMILIK
-Route::middleware('pemilik')->group(function () {
-    Route::resource('pengguna', PemilikController::class);
-});
-
-// PROFIL PERUSAHAAN KHUSUS PEMILIK
-Route::middleware('pemilik')->group(function () {
-
-    Route::get('/profil', [ProfilPerusahaanController::class, 'index'])
-        ->name('profil.index');
-
-    Route::get('/profil/edit', [ProfilPerusahaanController::class, 'edit'])
-        ->name('profil.edit');
-
-    Route::put('/profil', [ProfilPerusahaanController::class, 'update'])
-        ->name('profil.update');
-
-});
-
+// PENGUNJUNG - bebas diakses
 Route::get('/', function () {
-    return view('pengunjung.utama');
+    $layanan = \App\Models\Layanan::orderBy('created_at', 'asc')->take(6)->get();
+    $galeri = \App\Models\Galeri::latest()->take(4)->get();
+    $profil = \App\Models\ProfilPerusahaan::first();
+
+    return view('pengunjung.utama', compact('layanan', 'galeri', 'profil'));
 });
+
+// GALERI PUBLIK
+Route::get('/hasil-pekerjaan', [GaleriController::class, 'publik'])
+    ->name('galeri.publik');
